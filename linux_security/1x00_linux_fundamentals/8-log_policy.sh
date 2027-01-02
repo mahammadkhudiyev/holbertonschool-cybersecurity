@@ -1,19 +1,16 @@
 #!/bin/bash
 
-DIR="${1:-/var/log/app}"
-GROUP="${2:-www-data}"
-
-mkdir -p "$DIR"
-chown root:"$GROUP" "$DIR"
-chmod 2750 "$DIR"
+mkdir -p "$1"
+chown root:$2 "$1"
+chmod 2750 "$1"
 
 cat << END_LR > /etc/logrotate.d/app
-${DIR%/}/*.log {
+${1%/}/*.log {
     daily
     rotate 7
     compress
     missingok
     notifempty
-    create 0640 root $GROUP
+    create 0640 root $2
 }
 END_LR
