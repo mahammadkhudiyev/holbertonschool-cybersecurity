@@ -8,12 +8,15 @@ if [ -z "$TARGET_USER" ]; then
 fi
 
 WRAPPER="/usr/local/bin/audit-read-secret"
-TARGET_FILE="/var/www/html/secret_config.php"
 SUDOERS_FILE="/etc/sudoers.d/audit-gateway"
 
-cat <<INNER_EOF > "$WRAPPER"
+cat <<'INNER_EOF' > "$WRAPPER"
 #!/bin/bash
-exec /bin/cat "$TARGET_FILE"
+if [ "$#" -ne 0 ]; then
+    echo "Error: Arguments are not allowed" >&2
+    exit 1
+fi
+exec /bin/cat /var/www/html/secret_config.php
 INNER_EOF
 
 chown root:root "$WRAPPER"
